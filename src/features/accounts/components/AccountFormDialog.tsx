@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { Alert } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
 import { CurrencyInput } from '@/components/ui/currency-input';
 import { Dialog } from '@/components/ui/dialog';
+import { FormActions } from '@/components/ui/form-actions';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
@@ -94,14 +94,7 @@ export function AccountFormDialog({ account, defaultCurrency, onClose }: Account
         <FormField label="Description (optional)" error={errors.description?.message}>
           <Textarea {...register('description')} />
         </FormField>
-        <div className="mt-2 flex justify-end gap-2">
-          <Button type="button" variant="outline" disabled={isSubmitting} onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Saving…' : 'Save'}
-          </Button>
-        </div>
+        <FormActions submitting={isSubmitting} onCancel={onClose} />
       </form>
     </Dialog>
   );

@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { Alert } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
+import { FormActions } from '@/components/ui/form-actions';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
@@ -103,14 +103,7 @@ export function CategoryFormDialog({ category, onClose }: CategoryFormDialogProp
           </div>
           {errors.icon && <p className="text-destructive mt-2 text-sm">{errors.icon.message}</p>}
         </fieldset>
-        <div className="mt-2 flex justify-end gap-2">
-          <Button type="button" variant="outline" disabled={isSubmitting} onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Saving…' : 'Save'}
-          </Button>
-        </div>
+        <FormActions submitting={isSubmitting} onCancel={onClose} />
       </form>
     </Dialog>
   );

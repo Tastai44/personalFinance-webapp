@@ -9,3 +9,4 @@ export type AccountResponse = Schema<'AccountResponse'>;
 export type CategoryResponse = Schema<'CategoryResponse'>;
 export type TransactionResponse = Schema<'TransactionResponse'>;
 export type TransferResponse = Schema<'TransferResponse'>;
+export type BudgetResponse = Schema<'BudgetResponse'>;

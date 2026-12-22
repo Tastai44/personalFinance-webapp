@@ -14,6 +14,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -34,6 +35,8 @@
   --accent: oklch(0.95 0.03 165);
   --accent-foreground: oklch(0.32 0.08 165);
   --destructive: oklch(0.58 0.22 27);
+  /* For marks only, always with an icon and words: too light for text on white. */
+  --warning: #fbb315;
   --border: oklch(0.91 0.008 247);
   --input: oklch(0.88 0.01 247);
   --ring: oklch(0.52 0.13 165);
