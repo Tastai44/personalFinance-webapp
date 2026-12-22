@@ -1,38 +1,68 @@
 import type { RouteObject } from 'react-router';
 
 import { ComingSoon } from '@/components/feedback/ComingSoon';
+import { FullPageLoader } from '@/components/feedback/FullPageLoader';
+import { RouteError } from '@/components/feedback/RouteError';
 import { AppLayout } from '@/components/layout/AppLayout';
-import { AccountsPage } from '@/features/accounts/pages/AccountsPage';
 import { GuestOnly, RequireAuth } from '@/features/auth/guards';
-import { LoginPage } from '@/features/auth/pages/LoginPage';
-import { RegisterPage } from '@/features/auth/pages/RegisterPage';
-import { CategoriesPage } from '@/features/categories/pages/CategoriesPage';
 import { MorePage } from '@/pages/MorePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
+// Pages with "lazy" are separate files, downloaded when first opened.
 export const routes: RouteObject[] = [
   {
     element: <GuestOnly />,
+    HydrateFallback: FullPageLoader,
+    ErrorBoundary: RouteError,
     children: [
-      { path: '/login', element: <LoginPage /> },
-      { path: '/register', element: <RegisterPage /> },
+      {
+        path: '/login',
+        lazy: async () => ({ Component: (await import('@/features/auth/pages/LoginPage')).LoginPage }),
+      },
+      {
+        path: '/register',
+        lazy: async () => ({ Component: (await import('@/features/auth/pages/RegisterPage')).RegisterPage }),
+      },
     ],
   },
   {
     element: <RequireAuth />,
+    HydrateFallback: FullPageLoader,
+    ErrorBoundary: RouteError,
     children: [
       {
         element: <AppLayout />,
         children: [
-          { index: true, element: <ComingSoon title="Dashboard" phase={5} /> },
-          { path: 'transactions', element: <ComingSoon title="Transactions" phase={3} /> },
-          { path: 'budgets', element: <ComingSoon title="Budgets" phase={4} /> },
-          { path: 'reports', element: <ComingSoon title="Reports" phase={5} /> },
-          { path: 'accounts', element: <AccountsPage /> },
-          { path: 'categories', element: <CategoriesPage /> },
-          { path: 'profile', element: <ComingSoon title="Profile" phase={2} /> },
-          { path: 'more', element: <MorePage /> },
-          { path: '*', element: <NotFoundPage /> },
+          {
+            // A second boundary, inside the layout: the menu stays usable when one page fails.
+            ErrorBoundary: RouteError,
+            children: [
+              { index: true, element: <ComingSoon title="Dashboard" phase={5} /> },
+              { path: 'transactions', element: <ComingSoon title="Transactions" phase={3} /> },
+              { path: 'budgets', element: <ComingSoon title="Budgets" phase={4} /> },
+              { path: 'reports', element: <ComingSoon title="Reports" phase={5} /> },
+              {
+                path: 'accounts',
+                lazy: async () => ({
+                  Component: (await import('@/features/accounts/pages/AccountsPage')).AccountsPage,
+                }),
+              },
+              {
+                path: 'categories',
+                lazy: async () => ({
+                  Component: (await import('@/features/categories/pages/CategoriesPage')).CategoriesPage,
+                }),
+              },
+              {
+                path: 'profile',
+                lazy: async () => ({
+                  Component: (await import('@/features/profile/pages/ProfilePage')).ProfilePage,
+                }),
+              },
+              { path: 'more', element: <MorePage /> },
+              { path: '*', element: <NotFoundPage /> },
+            ],
+          },
         ],
       },
     ],

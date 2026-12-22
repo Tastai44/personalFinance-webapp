@@ -8,10 +8,21 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Enter your password.').max(128),
 });
 
+export const displayNameSchema = z
+  .string()
+  .trim()
+  .min(1, 'Enter your name.')
+  .max(100, 'Use 100 characters or fewer.');
+
+export const newPasswordSchema = z
+  .string()
+  .min(8, 'Use at least 8 characters.')
+  .max(128, 'Use 128 characters or fewer.');
+
 export const registerSchema = z.object({
-  displayName: z.string().trim().min(1, 'Enter your name.').max(100, 'Use 100 characters or fewer.'),
+  displayName: displayNameSchema,
   email: z.email('Enter a valid email address.').max(256),
-  password: z.string().min(8, 'Use at least 8 characters.').max(128, 'Use 128 characters or fewer.'),
+  password: newPasswordSchema,
   baseCurrency: currencySchema,
 });
 

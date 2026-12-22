@@ -33,6 +33,7 @@ place the front-end has to follow.
 
 - **Feature folders:** `src/features/<area>` holds an area's pages, API calls and form schemas.
   Shared pieces live in `src/components` (`ui/` for buttons, inputs and the like).
+- **Pages load on demand:** `src/app/routes.tsx` imports each page when it is first opened.
 - **API calls** go through `src/services/api/client.ts`, a typed client built from the API's OpenAPI
   document. Server data is cached with TanStack Query.
 - **Login:** the access token is kept in memory only. The refresh token is an httpOnly cookie the
