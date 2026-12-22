@@ -1,0 +1,5 @@
+dist
+coverage
+src/services/api/schema.d.ts
+docs/openapi.v1.json
+package-lock.json

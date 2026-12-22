@@ -1,0 +1,38 @@
+import type { RouteObject } from 'react-router';
+
+import { ComingSoon } from '@/components/feedback/ComingSoon';
+import { AppLayout } from '@/components/layout/AppLayout';
+import { GuestOnly, RequireAuth } from '@/features/auth/guards';
+import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { RegisterPage } from '@/features/auth/pages/RegisterPage';
+import { MorePage } from '@/pages/MorePage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+
+export const routes: RouteObject[] = [
+  {
+    element: <GuestOnly />,
+    children: [
+      { path: '/login', element: <LoginPage /> },
+      { path: '/register', element: <RegisterPage /> },
+    ],
+  },
+  {
+    element: <RequireAuth />,
+    children: [
+      {
+        element: <AppLayout />,
+        children: [
+          { index: true, element: <ComingSoon title="Dashboard" phase={5} /> },
+          { path: 'transactions', element: <ComingSoon title="Transactions" phase={3} /> },
+          { path: 'budgets', element: <ComingSoon title="Budgets" phase={4} /> },
+          { path: 'reports', element: <ComingSoon title="Reports" phase={5} /> },
+          { path: 'accounts', element: <ComingSoon title="Accounts" phase={2} /> },
+          { path: 'categories', element: <ComingSoon title="Categories" phase={2} /> },
+          { path: 'profile', element: <ComingSoon title="Profile" phase={2} /> },
+          { path: 'more', element: <MorePage /> },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
+    ],
+  },
+];
