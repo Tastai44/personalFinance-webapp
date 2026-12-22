@@ -42,3 +42,11 @@ export function formatMonth({ year, month }: Month): string {
     Date.UTC(year, month - 1),
   );
 }
+
+/** First and last day, both included, as the API's report periods want them. */
+export type DateRange = { from: string; to: string };
+
+export function monthRange(first: Month, last: Month = first): DateRange {
+  const lastDay = new Date(Date.UTC(last.year, last.month, 0)).getUTCDate(); // day 0 is the day before the 1st
+  return { from: `${monthKey(first)}-01`, to: `${monthKey(last)}-${lastDay}` };
+}

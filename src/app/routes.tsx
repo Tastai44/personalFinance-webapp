@@ -1,6 +1,5 @@
 import type { RouteObject } from 'react-router';
 
-import { ComingSoon } from '@/components/feedback/ComingSoon';
 import { FullPageLoader } from '@/components/feedback/FullPageLoader';
 import { RouteError } from '@/components/feedback/RouteError';
 import { AppLayout } from '@/components/layout/AppLayout';
@@ -37,7 +36,12 @@ export const routes: RouteObject[] = [
             // A second boundary, inside the layout: the menu stays usable when one page fails.
             ErrorBoundary: RouteError,
             children: [
-              { index: true, element: <ComingSoon title="Dashboard" phase={5} /> },
+              {
+                index: true,
+                lazy: async () => ({
+                  Component: (await import('@/features/dashboard/pages/DashboardPage')).DashboardPage,
+                }),
+              },
               {
                 path: 'transactions',
                 lazy: async () => ({
@@ -51,7 +55,12 @@ export const routes: RouteObject[] = [
                   Component: (await import('@/features/budgets/pages/BudgetsPage')).BudgetsPage,
                 }),
               },
-              { path: 'reports', element: <ComingSoon title="Reports" phase={5} /> },
+              {
+                path: 'reports',
+                lazy: async () => ({
+                  Component: (await import('@/features/reports/pages/ReportsPage')).ReportsPage,
+                }),
+              },
               {
                 path: 'accounts',
                 lazy: async () => ({
