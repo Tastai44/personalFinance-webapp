@@ -1,6 +1,6 @@
 # Personal Finance — web app
 
-The browser front-end for the [Personal Finance API](https://github.com/Tastai44/PersonalFinance):
+The browser front-end for the [Personal Finance API](https://github.com/Tastai44/personalFinance-api):
 accounts, transactions, budgets and reports. React, TypeScript and Vite.
 
 ## Run it
