@@ -1,0 +1,52 @@
+import {
+  BookOpen,
+  Briefcase,
+  Bus,
+  Clapperboard,
+  Ellipsis,
+  Gift,
+  Heart,
+  House,
+  Laptop,
+  Percent,
+  Plane,
+  Plus,
+  Repeat,
+  Shield,
+  ShoppingBag,
+  ShoppingCart,
+  Store,
+  Tag,
+  Undo2,
+  Utensils,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
+
+export const DEFAULT_ICON = 'tag';
+export const DEFAULT_COLOR = '#757575';
+
+/** Icon names as the API stores them; all but "tag" come from its starter categories. */
+export const categoryIcons: Record<string, { label: string; icon: LucideIcon }> = {
+  tag: { label: 'Tag', icon: Tag },
+  home: { label: 'Home', icon: House },
+  cart: { label: 'Shopping cart', icon: ShoppingCart },
+  utensils: { label: 'Cutlery', icon: Utensils },
+  bus: { label: 'Bus', icon: Bus },
+  bolt: { label: 'Lightning bolt', icon: Zap },
+  film: { label: 'Film', icon: Clapperboard },
+  book: { label: 'Book', icon: BookOpen },
+  heart: { label: 'Heart', icon: Heart },
+  bag: { label: 'Shopping bag', icon: ShoppingBag },
+  repeat: { label: 'Repeat', icon: Repeat },
+  shield: { label: 'Shield', icon: Shield },
+  plane: { label: 'Plane', icon: Plane },
+  briefcase: { label: 'Briefcase', icon: Briefcase },
+  laptop: { label: 'Laptop', icon: Laptop },
+  store: { label: 'Shop', icon: Store },
+  percent: { label: 'Percent', icon: Percent },
+  gift: { label: 'Gift', icon: Gift },
+  undo: { label: 'Undo', icon: Undo2 },
+  plus: { label: 'Plus', icon: Plus },
+  dots: { label: 'Dots', icon: Ellipsis },
+};

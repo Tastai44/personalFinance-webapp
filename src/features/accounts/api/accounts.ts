@@ -1,8 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { api } from '@/services/api/client';
 import { unwrap } from '@/services/api/errors';
 import type { Schema } from '@/services/api/types';
+import { useMutationThenRefresh } from '@/services/api/useMutationThenRefresh';
 
 export const accountsKey = ['accounts'] as const;
 
@@ -17,17 +18,19 @@ export function useAccounts() {
 
 /** Creates an account, or replaces the one with the given id. */
 export function useSaveAccount() {
-  return useAccountMutation(async ({ id, body }: { id?: string; body: Schema<'SaveAccountRequest'> }) =>
-    unwrap(
-      id
-        ? await api.PUT('/api/accounts/{id}', { params: { path: { id } }, body })
-        : await api.POST('/api/accounts', { body }),
-    ),
+  return useMutationThenRefresh(
+    accountsKey,
+    async ({ id, body }: { id?: string; body: Schema<'SaveAccountRequest'> }) =>
+      unwrap(
+        id
+          ? await api.PUT('/api/accounts/{id}', { params: { path: { id } }, body })
+          : await api.POST('/api/accounts', { body }),
+      ),
   );
 }
 
 export function useSetAccountArchived() {
-  return useAccountMutation(async ({ id, archived }: { id: string; archived: boolean }) => {
+  return useMutationThenRefresh(accountsKey, async ({ id, archived }: { id: string; archived: boolean }) => {
     const options = { params: { path: { id } } };
     unwrap(
       archived
@@ -38,16 +41,7 @@ export function useSetAccountArchived() {
 }
 
 export function useDeleteAccount() {
-  return useAccountMutation(async (id: string) => {
+  return useMutationThenRefresh(accountsKey, async (id: string) => {
     unwrap(await api.DELETE('/api/accounts/{id}', { params: { path: { id } } }));
-  });
-}
-
-/** A mutation that finishes once the list shows its result. */
-function useAccountMutation<Input, Output>(mutationFn: (input: Input) => Promise<Output>) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: accountsKey }),
   });
 }

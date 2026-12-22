@@ -7,6 +7,7 @@ import { Loading } from '@/components/feedback/Loading';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { ShowArchived } from '@/components/ui/show-archived';
 import { useAuth } from '@/features/auth/AuthContext';
 import { errorMessage } from '@/services/api/errors';
 import type { AccountResponse } from '@/services/api/types';
@@ -47,17 +48,7 @@ export function AccountsPage() {
     const visible = all.filter((account) => showArchived || !account.isArchived);
     return (
       <>
-        {archivedCount > 0 && (
-          <label className="mb-4 flex w-fit items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              className="accent-primary size-4"
-              checked={showArchived}
-              onChange={(event) => setShowArchived(event.target.checked)}
-            />
-            Show archived ({archivedCount})
-          </label>
-        )}
+        <ShowArchived count={archivedCount} checked={showArchived} onChange={setShowArchived} />
         {visible.length === 0 && (
           <p className="text-muted-foreground text-sm">All your accounts are archived.</p>
         )}
