@@ -1,13 +1,14 @@
-import { Button } from '@/components/ui/button';
+import { Button } from './button';
 
-type EntryActionsProps = {
+type FormActionsProps = {
   submitting: boolean;
   onCancel: () => void;
   /** Leave out when adding: there is nothing to delete yet. */
   onDelete?: () => void;
 };
 
-export function EntryActions({ submitting, onCancel, onDelete }: EntryActionsProps) {
+/** The last row of a form in a dialog. */
+export function FormActions({ submitting, onCancel, onDelete }: FormActionsProps) {
   return (
     <div className="mt-2 flex justify-end gap-2">
       {onDelete && (

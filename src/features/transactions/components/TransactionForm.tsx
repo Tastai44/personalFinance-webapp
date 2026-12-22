@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { Alert } from '@/components/ui/alert';
+import { FormActions } from '@/components/ui/form-actions';
 import { FormField } from '@/components/ui/form-field';
 import { Select } from '@/components/ui/select';
 import { applyApiErrors } from '@/services/api/formErrors';
@@ -10,7 +11,6 @@ import type { AccountResponse, CategoryResponse, TransactionResponse } from '@/s
 
 import { useSaveTransaction } from '../api/transactions';
 import { entryBody, entryDefaults, transactionSchema, type TransactionValues } from '../schemas';
-import { EntryActions } from './EntryActions';
 import { EntryFields } from './EntryFields';
 
 type TransactionFormProps = {
@@ -101,7 +101,7 @@ export function TransactionForm({
         </Select>
       </FormField>
       <EntryFields register={(name) => register(name)} errors={errors} />
-      <EntryActions submitting={isSubmitting} onCancel={onClose} onDelete={onDelete} />
+      <FormActions submitting={isSubmitting} onCancel={onClose} onDelete={onDelete} />
     </form>
   );
 }

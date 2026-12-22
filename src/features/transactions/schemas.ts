@@ -1,14 +1,11 @@
 import { z } from 'zod';
 
+import { amountSchema } from '@/lib/currency';
 import { today } from '@/lib/dates';
 
 // The same limits as the API's validators.
 const entryFields = {
-  amount: z
-    .string()
-    .trim()
-    .regex(/^\d{1,15}(\.\d{1,4})?$/, 'Enter an amount such as 12.50, without commas.')
-    .refine((amount) => Number(amount) > 0, 'Enter an amount above zero.'),
+  amount: amountSchema,
   transactionDate: z
     .string()
     .min(1, 'Enter a date.')

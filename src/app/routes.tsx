@@ -45,7 +45,12 @@ export const routes: RouteObject[] = [
                     .TransactionsPage,
                 }),
               },
-              { path: 'budgets', element: <ComingSoon title="Budgets" phase={4} /> },
+              {
+                path: 'budgets',
+                lazy: async () => ({
+                  Component: (await import('@/features/budgets/pages/BudgetsPage')).BudgetsPage,
+                }),
+              },
               { path: 'reports', element: <ComingSoon title="Reports" phase={5} /> },
               {
                 path: 'accounts',

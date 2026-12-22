@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { Alert } from '@/components/ui/alert';
+import { FormActions } from '@/components/ui/form-actions';
 import { FormField } from '@/components/ui/form-field';
 import { Select } from '@/components/ui/select';
 import { applyApiErrors } from '@/services/api/formErrors';
@@ -10,7 +11,6 @@ import type { AccountResponse, TransferResponse } from '@/services/api/types';
 
 import { useSaveTransfer } from '../api/transactions';
 import { entryBody, entryDefaults, transferSchema, type TransferValues } from '../schemas';
-import { EntryActions } from './EntryActions';
 import { EntryFields } from './EntryFields';
 
 type TransferFormProps = {
@@ -105,7 +105,7 @@ export function TransferForm({ transfer, accounts, onClose, onDelete }: Transfer
         </Select>
       </FormField>
       <EntryFields register={(name) => register(name)} errors={errors} />
-      <EntryActions submitting={isSubmitting} onCancel={onClose} onDelete={onDelete} />
+      <FormActions submitting={isSubmitting} onCancel={onClose} onDelete={onDelete} />
     </form>
   );
 }

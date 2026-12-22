@@ -17,6 +17,6 @@ it('keeps the menu usable when a page cannot be downloaded', async () => {
   await user.click(await screen.findByRole('link', { name: 'Accounts' }));
   expect(await screen.findByRole('heading', { name: 'This page could not be opened' })).toBeInTheDocument();
 
-  await user.click(screen.getAllByRole('link', { name: 'Budgets' })[0]!);
-  expect(await screen.findByRole('heading', { name: 'Budgets' })).toBeInTheDocument();
+  await user.click(screen.getAllByRole('link', { name: 'Reports' })[0]!);
+  expect(await screen.findByRole('heading', { name: 'Reports' })).toBeInTheDocument();
 });

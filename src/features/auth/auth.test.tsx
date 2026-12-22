@@ -8,15 +8,15 @@ import { problem, server, session } from '@/test/server';
 describe('authentication', () => {
   it('sends a logged-out visitor to the login page and back afterwards', async () => {
     server.use(http.post('*/api/auth/login', () => HttpResponse.json(session())));
-    const { router, user } = renderApp('/budgets');
+    const { router, user } = renderApp('/reports');
 
     await screen.findByRole('heading', { name: 'Log in' });
     await user.type(screen.getByLabelText('Email'), 'sam@example.com');
     await user.type(screen.getByLabelText('Password'), 'correct-horse-battery');
     await user.click(screen.getByRole('button', { name: 'Log in' }));
 
-    await screen.findByRole('heading', { name: 'Budgets' });
-    expect(router.state.location.pathname).toBe('/budgets');
+    await screen.findByRole('heading', { name: 'Reports' });
+    expect(router.state.location.pathname).toBe('/reports');
     expect(screen.getAllByText('Sam Saver').length).toBeGreaterThan(0);
   });
 
