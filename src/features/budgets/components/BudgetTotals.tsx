@@ -1,4 +1,5 @@
 import { Card } from '@/components/ui/card';
+import { Figures } from '@/components/ui/figures';
 import { formatMoney } from '@/lib/currency';
 import type { Schema } from '@/services/api/types';
 
@@ -8,21 +9,19 @@ export function BudgetTotals({ totals }: { totals: Schema<'CurrencyBudgetPerform
     <div className="mb-6 grid gap-4">
       {totals.map(({ currency, totalBudgeted, totalSpent, totalRemaining }) => {
         const remaining = Number(totalRemaining);
-        const figures = [
-          { label: 'Budgeted', amount: totalBudgeted },
-          { label: 'Spent', amount: totalSpent },
-          { label: remaining < 0 ? 'Over' : 'Left', amount: Math.abs(remaining) },
-        ];
         return (
           <Card key={currency} className="p-5">
-            <dl aria-label={`Totals in ${currency}`} className="flex flex-wrap gap-x-10 gap-y-3">
-              {figures.map(({ label, amount }) => (
-                <div key={label}>
-                  <dt className="text-muted-foreground text-sm">{label}</dt>
-                  <dd className="text-xl font-semibold">{formatMoney(amount, currency)}</dd>
-                </div>
-              ))}
-            </dl>
+            <Figures
+              label={`Totals in ${currency}`}
+              items={[
+                { label: 'Budgeted', value: formatMoney(totalBudgeted, currency) },
+                { label: 'Spent', value: formatMoney(totalSpent, currency) },
+                {
+                  label: remaining < 0 ? 'Over' : 'Left',
+                  value: formatMoney(Math.abs(remaining), currency),
+                },
+              ]}
+            />
           </Card>
         );
       })}

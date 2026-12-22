@@ -35,6 +35,9 @@
   --accent: oklch(0.95 0.03 165);
   --accent-foreground: oklch(0.32 0.08 165);
   --destructive: oklch(0.58 0.22 27);
+  /* Chart bars. Checked for colour blindness and contrast; red stays free to mean "over budget". */
+  --chart-income: #2a78d6;
+  --chart-expenses: #eb6834;
   /* For marks only, always with an icon and words: too light for text on white. */
   --warning: #fbb315;
   --border: oklch(0.91 0.008 247);
