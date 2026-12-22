@@ -5,3 +5,4 @@ export type Schema<Name extends keyof components['schemas']> = components['schem
 
 export type AuthResponse = Schema<'AuthResponse'>;
 export type UserResponse = Schema<'UserResponse'>;
+export type AccountResponse = Schema<'AccountResponse'>;

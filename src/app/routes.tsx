@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router';
 
 import { ComingSoon } from '@/components/feedback/ComingSoon';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { AccountsPage } from '@/features/accounts/pages/AccountsPage';
 import { GuestOnly, RequireAuth } from '@/features/auth/guards';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
@@ -26,7 +27,7 @@ export const routes: RouteObject[] = [
           { path: 'transactions', element: <ComingSoon title="Transactions" phase={3} /> },
           { path: 'budgets', element: <ComingSoon title="Budgets" phase={4} /> },
           { path: 'reports', element: <ComingSoon title="Reports" phase={5} /> },
-          { path: 'accounts', element: <ComingSoon title="Accounts" phase={2} /> },
+          { path: 'accounts', element: <AccountsPage /> },
           { path: 'categories', element: <ComingSoon title="Categories" phase={2} /> },
           { path: 'profile', element: <ComingSoon title="Profile" phase={2} /> },
           { path: 'more', element: <MorePage /> },

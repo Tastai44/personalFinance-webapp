@@ -5,15 +5,15 @@ import { Link } from 'react-router';
 
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/ui/currency-input';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
-import { ApiError, errorMessage } from '@/services/api/errors';
+import { ApiError } from '@/services/api/errors';
+import { applyApiErrors } from '@/services/api/formErrors';
 
 import { useAuth } from '../AuthContext';
 import { registerSchema, type RegisterValues } from '../schemas';
 import { AuthShell } from './AuthShell';
-
-const COMMON_CURRENCIES = ['AUD', 'THB', 'USD', 'EUR', 'GBP', 'NZD', 'SGD', 'JPY'];
 
 export function RegisterPage() {
   const { register: createAccount } = useAuth();
@@ -37,10 +37,7 @@ export function RegisterPage() {
         setError('email', { message: error.message });
         return;
       }
-      const fields = error instanceof ApiError ? error.fieldErrors : {};
-      const known = Object.entries(fields).filter(([field]) => field in values);
-      known.forEach(([field, message]) => setError(field as keyof RegisterValues, { message }));
-      if (known.length === 0) setFormError(errorMessage(error));
+      setFormError(applyApiErrors(error, values, setError));
     }
   });
 
@@ -73,19 +70,8 @@ export function RegisterPage() {
           error={errors.baseCurrency?.message}
           hint="Three-letter code, for example AUD or THB."
         >
-          <Input
-            list="currency-options"
-            maxLength={3}
-            className="uppercase"
-            autoComplete="off"
-            {...register('baseCurrency')}
-          />
+          <CurrencyInput {...register('baseCurrency')} />
         </FormField>
-        <datalist id="currency-options">
-          {COMMON_CURRENCIES.map((code) => (
-            <option key={code} value={code} />
-          ))}
-        </datalist>
         <Button type="submit" disabled={isSubmitting} className="mt-2">
           {isSubmitting ? 'Creating account…' : 'Create account'}
         </Button>
