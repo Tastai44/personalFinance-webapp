@@ -38,7 +38,13 @@ export const routes: RouteObject[] = [
             ErrorBoundary: RouteError,
             children: [
               { index: true, element: <ComingSoon title="Dashboard" phase={5} /> },
-              { path: 'transactions', element: <ComingSoon title="Transactions" phase={3} /> },
+              {
+                path: 'transactions',
+                lazy: async () => ({
+                  Component: (await import('@/features/transactions/pages/TransactionsPage'))
+                    .TransactionsPage,
+                }),
+              },
               { path: 'budgets', element: <ComingSoon title="Budgets" phase={4} /> },
               { path: 'reports', element: <ComingSoon title="Reports" phase={5} /> },
               {

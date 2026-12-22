@@ -16,7 +16,7 @@ export function FormField({ label, error, hint, children }: FormFieldProps) {
   const messageId = `${id}-message`;
   const message = error ?? hint;
   return (
-    <div className="grid gap-2">
+    <div className="grid min-w-0 grid-cols-1 gap-2">
       <Label htmlFor={id}>{label}</Label>
       {cloneElement(children, {
         id,
