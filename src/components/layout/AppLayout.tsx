@@ -1,5 +1,5 @@
 import { LogOut } from 'lucide-react';
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, ScrollRestoration } from 'react-router';
 
 import { Button } from '@/components/ui/button';
 import { APP_NAME } from '@/config/app';
@@ -39,6 +39,8 @@ export function AppLayout() {
 
         <main className="mx-auto w-full max-w-6xl flex-1 p-4 pb-24 md:p-8">
           <Outlet />
+          {/* A new page starts at the top; Back returns to where it was. */}
+          <ScrollRestoration />
         </main>
       </div>
 

@@ -10,6 +10,8 @@ import { server } from './server';
 // Pages are imported when first opened, which can take longer than the default second on a busy machine.
 configure({ asyncUtilTimeout: 4000 });
 
+window.scrollTo = () => {}; // jsdom has no scrolling
+
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 afterEach(() => {
   cleanup();
